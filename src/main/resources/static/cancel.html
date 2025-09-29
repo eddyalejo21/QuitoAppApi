@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operación Cancelada</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            font-family: "Segoe UI", Roboto, sans-serif;
+            background: #fff5f5;
+            text-align: center;
+        }
+
+        /* Encabezado */
+        header {
+            padding: 1rem;
+        }
+        #logo {
+            width: 300px;
+            max-width: 100vw;
+        }
+
+        /* Animación de X (cancelación) */
+        .cancel-loader {
+            position: relative;
+            width: 200px;
+            height: 180px;
+            border-radius: 50%;
+            background: #ffe5e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 1.5s infinite;
+        }
+        .cancel-loader::before,
+        .cancel-loader::after {
+            content: "";
+            position: absolute;
+            width: 90px;
+            height: 12px;
+            background: #d32f2f;
+            border-radius: 6px;
+        }
+        .cancel-loader::before {
+            transform: rotate(45deg);
+        }
+        .cancel-loader::after {
+            transform: rotate(-45deg);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.85; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Texto */
+        footer {
+            padding: 2rem 1rem;
+        }
+        h1 {
+            margin: 0.5rem 0;
+            font-size: 1.4rem;
+            color: #b71c1c;
+        }
+        p {
+            margin: 0;
+            font-size: 1rem;
+            color: #5f2120;
+        }
+
+        /* 📱 Responsivo */
+        @media (max-width: 480px) {
+            .cancel-loader {
+                width: 200px;
+                height: 200px;
+            }
+            .cancel-loader::before,
+            .cancel-loader::after {
+                width: 70px;
+                height: 10px;
+            }
+            #logo {
+                width: 300px;
+            }
+            h1 {
+                font-size: 1.2rem;
+            }
+            p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <!-- Logo EPMMOP -->
+    <img id="logo" src="epmmop_logo.svg" alt="EPMMOP Logo" />
+</header>
+
+<main>
+    <!-- Animación de cancelación -->
+    <div class="cancel-loader"></div>
+</main>
+
+<footer>
+    <h1>Operación Cancelada</h1>
+    <p>La transacción fue cancelada por el usuario.</p>
+</footer>
+</body>
+</html>
